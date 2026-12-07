@@ -1,0 +1,947 @@
+{
+  "Bangalore->Chennai": {
+    "AirAsia": {
+      "median_duration": 1.0,
+      "typical_stops": "zero",
+      "sample_count": 17
+    },
+    "Air_India": {
+      "median_duration": 15.67,
+      "typical_stops": "one",
+      "sample_count": 168
+    },
+    "GO_FIRST": {
+      "median_duration": 9.67,
+      "typical_stops": "one",
+      "sample_count": 43
+    },
+    "Indigo": {
+      "median_duration": 1.0,
+      "typical_stops": "zero",
+      "sample_count": 38
+    },
+    "SpiceJet": {
+      "median_duration": 1.08,
+      "typical_stops": "zero",
+      "sample_count": 9
+    },
+    "Vistara": {
+      "median_duration": 13.58,
+      "typical_stops": "one",
+      "sample_count": 462
+    }
+  },
+  "Bangalore->Delhi": {
+    "AirAsia": {
+      "median_duration": 7.67,
+      "typical_stops": "one",
+      "sample_count": 200
+    },
+    "Air_India": {
+      "median_duration": 13.67,
+      "typical_stops": "one",
+      "sample_count": 315
+    },
+    "GO_FIRST": {
+      "median_duration": 7.17,
+      "typical_stops": "one",
+      "sample_count": 182
+    },
+    "Indigo": {
+      "median_duration": 5.83,
+      "typical_stops": "one",
+      "sample_count": 236
+    },
+    "SpiceJet": {
+      "median_duration": 12.83,
+      "typical_stops": "one",
+      "sample_count": 84
+    },
+    "Vistara": {
+      "median_duration": 10.25,
+      "typical_stops": "one",
+      "sample_count": 661
+    }
+  },
+  "Bangalore->Hyderabad": {
+    "AirAsia": {
+      "median_duration": 1.17,
+      "typical_stops": "zero",
+      "sample_count": 20
+    },
+    "Air_India": {
+      "median_duration": 16.67,
+      "typical_stops": "one",
+      "sample_count": 250
+    },
+    "GO_FIRST": {
+      "median_duration": 8.17,
+      "typical_stops": "one",
+      "sample_count": 58
+    },
+    "Indigo": {
+      "median_duration": 5.67,
+      "typical_stops": "one",
+      "sample_count": 158
+    },
+    "SpiceJet": {
+      "median_duration": 1.08,
+      "typical_stops": "zero",
+      "sample_count": 3
+    },
+    "Vistara": {
+      "median_duration": 14.58,
+      "typical_stops": "one",
+      "sample_count": 552
+    }
+  },
+  "Bangalore->Kolkata": {
+    "AirAsia": {
+      "median_duration": 7.5,
+      "typical_stops": "one",
+      "sample_count": 111
+    },
+    "Air_India": {
+      "median_duration": 16.17,
+      "typical_stops": "one",
+      "sample_count": 226
+    },
+    "GO_FIRST": {
+      "median_duration": 11.5,
+      "typical_stops": "one",
+      "sample_count": 109
+    },
+    "Indigo": {
+      "median_duration": 6.96,
+      "typical_stops": "one",
+      "sample_count": 193
+    },
+    "SpiceJet": {
+      "median_duration": 5.75,
+      "typical_stops": "one",
+      "sample_count": 36
+    },
+    "Vistara": {
+      "median_duration": 13.75,
+      "typical_stops": "one",
+      "sample_count": 527
+    }
+  },
+  "Bangalore->Mumbai": {
+    "AirAsia": {
+      "median_duration": 8.17,
+      "typical_stops": "one",
+      "sample_count": 72
+    },
+    "Air_India": {
+      "median_duration": 14.25,
+      "typical_stops": "one",
+      "sample_count": 404
+    },
+    "GO_FIRST": {
+      "median_duration": 11.25,
+      "typical_stops": "one",
+      "sample_count": 149
+    },
+    "Indigo": {
+      "median_duration": 5.04,
+      "typical_stops": "one",
+      "sample_count": 228
+    },
+    "SpiceJet": {
+      "median_duration": 13.08,
+      "typical_stops": "one",
+      "sample_count": 17
+    },
+    "Vistara": {
+      "median_duration": 11.08,
+      "typical_stops": "one",
+      "sample_count": 644
+    }
+  },
+  "Chennai->Bangalore": {
+    "AirAsia": {
+      "median_duration": 1.17,
+      "typical_stops": "zero",
+      "sample_count": 17
+    },
+    "Air_India": {
+      "median_duration": 14.25,
+      "typical_stops": "one",
+      "sample_count": 172
+    },
+    "GO_FIRST": {
+      "median_duration": 8.59,
+      "typical_stops": "one",
+      "sample_count": 43
+    },
+    "Indigo": {
+      "median_duration": 1.17,
+      "typical_stops": "zero",
+      "sample_count": 53
+    },
+    "SpiceJet": {
+      "median_duration": 1.33,
+      "typical_stops": "zero",
+      "sample_count": 4
+    },
+    "Vistara": {
+      "median_duration": 12.58,
+      "typical_stops": "one",
+      "sample_count": 458
+    }
+  },
+  "Chennai->Delhi": {
+    "AirAsia": {
+      "median_duration": 11.25,
+      "typical_stops": "one",
+      "sample_count": 90
+    },
+    "Air_India": {
+      "median_duration": 11.92,
+      "typical_stops": "one",
+      "sample_count": 208
+    },
+    "GO_FIRST": {
+      "median_duration": 9.75,
+      "typical_stops": "one",
+      "sample_count": 73
+    },
+    "Indigo": {
+      "median_duration": 6.25,
+      "typical_stops": "one",
+      "sample_count": 206
+    },
+    "SpiceJet": {
+      "median_duration": 15.42,
+      "typical_stops": "one",
+      "sample_count": 96
+    },
+    "Vistara": {
+      "median_duration": 11.58,
+      "typical_stops": "one",
+      "sample_count": 503
+    }
+  },
+  "Chennai->Hyderabad": {
+    "AirAsia": {
+      "median_duration": 10.17,
+      "typical_stops": "one",
+      "sample_count": 18
+    },
+    "Air_India": {
+      "median_duration": 14.17,
+      "typical_stops": "one",
+      "sample_count": 160
+    },
+    "GO_FIRST": {
+      "median_duration": 1.25,
+      "typical_stops": "zero",
+      "sample_count": 4
+    },
+    "Indigo": {
+      "median_duration": 5.0,
+      "typical_stops": "one",
+      "sample_count": 170
+    },
+    "SpiceJet": {
+      "median_duration": 1.25,
+      "typical_stops": "zero",
+      "sample_count": 4
+    },
+    "Vistara": {
+      "median_duration": 15.75,
+      "typical_stops": "one",
+      "sample_count": 347
+    }
+  },
+  "Chennai->Kolkata": {
+    "AirAsia": {
+      "median_duration": 7.38,
+      "typical_stops": "one",
+      "sample_count": 29
+    },
+    "Air_India": {
+      "median_duration": 16.17,
+      "typical_stops": "one",
+      "sample_count": 213
+    },
+    "GO_FIRST": {
+      "median_duration": 9.83,
+      "typical_stops": "one",
+      "sample_count": 20
+    },
+    "Indigo": {
+      "median_duration": 7.67,
+      "typical_stops": "one",
+      "sample_count": 162
+    },
+    "SpiceJet": {
+      "median_duration": 2.5,
+      "typical_stops": "one",
+      "sample_count": 15
+    },
+    "Vistara": {
+      "median_duration": 15.79,
+      "typical_stops": "one",
+      "sample_count": 344
+    }
+  },
+  "Chennai->Mumbai": {
+    "AirAsia": {
+      "median_duration": 8.67,
+      "typical_stops": "one",
+      "sample_count": 23
+    },
+    "Air_India": {
+      "median_duration": 15.42,
+      "typical_stops": "one",
+      "sample_count": 365
+    },
+    "GO_FIRST": {
+      "median_duration": 1.92,
+      "typical_stops": "zero",
+      "sample_count": 17
+    },
+    "Indigo": {
+      "median_duration": 6.25,
+      "typical_stops": "one",
+      "sample_count": 201
+    },
+    "SpiceJet": {
+      "median_duration": 2.0,
+      "typical_stops": "zero",
+      "sample_count": 25
+    },
+    "Vistara": {
+      "median_duration": 12.08,
+      "typical_stops": "one",
+      "sample_count": 453
+    }
+  },
+  "Delhi->Bangalore": {
+    "AirAsia": {
+      "median_duration": 8.25,
+      "typical_stops": "one",
+      "sample_count": 204
+    },
+    "Air_India": {
+      "median_duration": 14.0,
+      "typical_stops": "one",
+      "sample_count": 332
+    },
+    "GO_FIRST": {
+      "median_duration": 6.92,
+      "typical_stops": "one",
+      "sample_count": 168
+    },
+    "Indigo": {
+      "median_duration": 6.67,
+      "typical_stops": "one",
+      "sample_count": 242
+    },
+    "SpiceJet": {
+      "median_duration": 13.92,
+      "typical_stops": "one",
+      "sample_count": 79
+    },
+    "Vistara": {
+      "median_duration": 9.25,
+      "typical_stops": "one",
+      "sample_count": 624
+    }
+  },
+  "Delhi->Chennai": {
+    "AirAsia": {
+      "median_duration": 11.88,
+      "typical_stops": "one",
+      "sample_count": 77
+    },
+    "Air_India": {
+      "median_duration": 16.33,
+      "typical_stops": "one",
+      "sample_count": 307
+    },
+    "GO_FIRST": {
+      "median_duration": 8.83,
+      "typical_stops": "one",
+      "sample_count": 95
+    },
+    "Indigo": {
+      "median_duration": 6.67,
+      "typical_stops": "one",
+      "sample_count": 217
+    },
+    "SpiceJet": {
+      "median_duration": 13.08,
+      "typical_stops": "one",
+      "sample_count": 95
+    },
+    "Vistara": {
+      "median_duration": 12.42,
+      "typical_stops": "one",
+      "sample_count": 467
+    }
+  },
+  "Delhi->Hyderabad": {
+    "AirAsia": {
+      "median_duration": 8.75,
+      "typical_stops": "one",
+      "sample_count": 96
+    },
+    "Air_India": {
+      "median_duration": 14.42,
+      "typical_stops": "one",
+      "sample_count": 325
+    },
+    "GO_FIRST": {
+      "median_duration": 7.25,
+      "typical_stops": "one",
+      "sample_count": 56
+    },
+    "Indigo": {
+      "median_duration": 5.58,
+      "typical_stops": "one",
+      "sample_count": 125
+    },
+    "SpiceJet": {
+      "median_duration": 5.92,
+      "typical_stops": "one",
+      "sample_count": 20
+    },
+    "Vistara": {
+      "median_duration": 13.42,
+      "typical_stops": "one",
+      "sample_count": 495
+    }
+  },
+  "Delhi->Kolkata": {
+    "AirAsia": {
+      "median_duration": 9.67,
+      "typical_stops": "two_or_more",
+      "sample_count": 91
+    },
+    "Air_India": {
+      "median_duration": 15.75,
+      "typical_stops": "one",
+      "sample_count": 399
+    },
+    "GO_FIRST": {
+      "median_duration": 10.5,
+      "typical_stops": "one",
+      "sample_count": 155
+    },
+    "Indigo": {
+      "median_duration": 5.33,
+      "typical_stops": "one",
+      "sample_count": 224
+    },
+    "SpiceJet": {
+      "median_duration": 9.62,
+      "typical_stops": "one",
+      "sample_count": 61
+    },
+    "Vistara": {
+      "median_duration": 13.83,
+      "typical_stops": "one",
+      "sample_count": 477
+    }
+  },
+  "Delhi->Mumbai": {
+    "AirAsia": {
+      "median_duration": 11.67,
+      "typical_stops": "one",
+      "sample_count": 78
+    },
+    "Air_India": {
+      "median_duration": 11.42,
+      "typical_stops": "one",
+      "sample_count": 600
+    },
+    "GO_FIRST": {
+      "median_duration": 6.21,
+      "typical_stops": "one",
+      "sample_count": 202
+    },
+    "Indigo": {
+      "median_duration": 4.42,
+      "typical_stops": "one",
+      "sample_count": 200
+    },
+    "SpiceJet": {
+      "median_duration": 3.29,
+      "typical_stops": "one",
+      "sample_count": 66
+    },
+    "Vistara": {
+      "median_duration": 7.92,
+      "typical_stops": "one",
+      "sample_count": 679
+    }
+  },
+  "Hyderabad->Bangalore": {
+    "AirAsia": {
+      "median_duration": 5.58,
+      "typical_stops": "one",
+      "sample_count": 33
+    },
+    "Air_India": {
+      "median_duration": 13.58,
+      "typical_stops": "one",
+      "sample_count": 208
+    },
+    "GO_FIRST": {
+      "median_duration": 10.0,
+      "typical_stops": "one",
+      "sample_count": 39
+    },
+    "Indigo": {
+      "median_duration": 4.83,
+      "typical_stops": "one",
+      "sample_count": 131
+    },
+    "Vistara": {
+      "median_duration": 12.58,
+      "typical_stops": "one",
+      "sample_count": 504
+    }
+  },
+  "Hyderabad->Chennai": {
+    "AirAsia": {
+      "median_duration": 10.33,
+      "typical_stops": "one",
+      "sample_count": 19
+    },
+    "Air_India": {
+      "median_duration": 15.33,
+      "typical_stops": "one",
+      "sample_count": 196
+    },
+    "GO_FIRST": {
+      "median_duration": 1.17,
+      "typical_stops": "zero",
+      "sample_count": 3
+    },
+    "Indigo": {
+      "median_duration": 5.25,
+      "typical_stops": "one",
+      "sample_count": 181
+    },
+    "SpiceJet": {
+      "median_duration": 2.5,
+      "typical_stops": "zero",
+      "sample_count": 1
+    },
+    "Vistara": {
+      "median_duration": 14.25,
+      "typical_stops": "one",
+      "sample_count": 390
+    }
+  },
+  "Hyderabad->Delhi": {
+    "AirAsia": {
+      "median_duration": 9.58,
+      "typical_stops": "one",
+      "sample_count": 67
+    },
+    "Air_India": {
+      "median_duration": 12.5,
+      "typical_stops": "one",
+      "sample_count": 279
+    },
+    "GO_FIRST": {
+      "median_duration": 7.5,
+      "typical_stops": "one",
+      "sample_count": 78
+    },
+    "Indigo": {
+      "median_duration": 5.42,
+      "typical_stops": "one",
+      "sample_count": 134
+    },
+    "SpiceJet": {
+      "median_duration": 6.42,
+      "typical_stops": "one",
+      "sample_count": 20
+    },
+    "Vistara": {
+      "median_duration": 11.25,
+      "typical_stops": "one",
+      "sample_count": 422
+    }
+  },
+  "Hyderabad->Kolkata": {
+    "AirAsia": {
+      "median_duration": 6.75,
+      "typical_stops": "one",
+      "sample_count": 48
+    },
+    "Air_India": {
+      "median_duration": 16.75,
+      "typical_stops": "one",
+      "sample_count": 240
+    },
+    "GO_FIRST": {
+      "median_duration": 11.25,
+      "typical_stops": "one",
+      "sample_count": 34
+    },
+    "Indigo": {
+      "median_duration": 6.17,
+      "typical_stops": "one",
+      "sample_count": 200
+    },
+    "SpiceJet": {
+      "median_duration": 8.33,
+      "typical_stops": "one",
+      "sample_count": 21
+    },
+    "Vistara": {
+      "median_duration": 15.75,
+      "typical_stops": "one",
+      "sample_count": 392
+    }
+  },
+  "Hyderabad->Mumbai": {
+    "AirAsia": {
+      "median_duration": 9.67,
+      "typical_stops": "one",
+      "sample_count": 44
+    },
+    "Air_India": {
+      "median_duration": 14.42,
+      "typical_stops": "one",
+      "sample_count": 369
+    },
+    "GO_FIRST": {
+      "median_duration": 10.67,
+      "typical_stops": "one",
+      "sample_count": 141
+    },
+    "Indigo": {
+      "median_duration": 4.5,
+      "typical_stops": "one",
+      "sample_count": 105
+    },
+    "Vistara": {
+      "median_duration": 12.08,
+      "typical_stops": "one",
+      "sample_count": 512
+    }
+  },
+  "Kolkata->Bangalore": {
+    "AirAsia": {
+      "median_duration": 9.42,
+      "typical_stops": "one",
+      "sample_count": 110
+    },
+    "Air_India": {
+      "median_duration": 17.17,
+      "typical_stops": "one",
+      "sample_count": 202
+    },
+    "GO_FIRST": {
+      "median_duration": 8.0,
+      "typical_stops": "one",
+      "sample_count": 97
+    },
+    "Indigo": {
+      "median_duration": 7.58,
+      "typical_stops": "one",
+      "sample_count": 177
+    },
+    "SpiceJet": {
+      "median_duration": 2.83,
+      "typical_stops": "one",
+      "sample_count": 31
+    },
+    "Vistara": {
+      "median_duration": 14.42,
+      "typical_stops": "one",
+      "sample_count": 522
+    }
+  },
+  "Kolkata->Chennai": {
+    "AirAsia": {
+      "median_duration": 7.58,
+      "typical_stops": "one",
+      "sample_count": 34
+    },
+    "Air_India": {
+      "median_duration": 16.17,
+      "typical_stops": "one",
+      "sample_count": 254
+    },
+    "GO_FIRST": {
+      "median_duration": 9.83,
+      "typical_stops": "one",
+      "sample_count": 16
+    },
+    "Indigo": {
+      "median_duration": 8.21,
+      "typical_stops": "one",
+      "sample_count": 138
+    },
+    "SpiceJet": {
+      "median_duration": 2.5,
+      "typical_stops": "zero",
+      "sample_count": 22
+    },
+    "Vistara": {
+      "median_duration": 15.58,
+      "typical_stops": "one",
+      "sample_count": 344
+    }
+  },
+  "Kolkata->Delhi": {
+    "AirAsia": {
+      "median_duration": 11.83,
+      "typical_stops": "one",
+      "sample_count": 111
+    },
+    "Air_India": {
+      "median_duration": 14.0,
+      "typical_stops": "one",
+      "sample_count": 321
+    },
+    "GO_FIRST": {
+      "median_duration": 9.67,
+      "typical_stops": "one",
+      "sample_count": 139
+    },
+    "Indigo": {
+      "median_duration": 6.25,
+      "typical_stops": "one",
+      "sample_count": 229
+    },
+    "SpiceJet": {
+      "median_duration": 7.58,
+      "typical_stops": "one",
+      "sample_count": 63
+    },
+    "Vistara": {
+      "median_duration": 13.08,
+      "typical_stops": "one",
+      "sample_count": 381
+    }
+  },
+  "Kolkata->Hyderabad": {
+    "AirAsia": {
+      "median_duration": 9.62,
+      "typical_stops": "one",
+      "sample_count": 32
+    },
+    "Air_India": {
+      "median_duration": 16.2,
+      "typical_stops": "one",
+      "sample_count": 217
+    },
+    "GO_FIRST": {
+      "median_duration": 8.33,
+      "typical_stops": "one",
+      "sample_count": 44
+    },
+    "Indigo": {
+      "median_duration": 6.5,
+      "typical_stops": "one",
+      "sample_count": 210
+    },
+    "SpiceJet": {
+      "median_duration": 5.92,
+      "typical_stops": "one",
+      "sample_count": 20
+    },
+    "Vistara": {
+      "median_duration": 15.75,
+      "typical_stops": "one",
+      "sample_count": 400
+    }
+  },
+  "Kolkata->Mumbai": {
+    "AirAsia": {
+      "median_duration": 11.08,
+      "typical_stops": "one",
+      "sample_count": 60
+    },
+    "Air_India": {
+      "median_duration": 13.67,
+      "typical_stops": "one",
+      "sample_count": 361
+    },
+    "GO_FIRST": {
+      "median_duration": 9.58,
+      "typical_stops": "one",
+      "sample_count": 145
+    },
+    "Indigo": {
+      "median_duration": 7.33,
+      "typical_stops": "one",
+      "sample_count": 140
+    },
+    "SpiceJet": {
+      "median_duration": 14.75,
+      "typical_stops": "one",
+      "sample_count": 108
+    },
+    "Vistara": {
+      "median_duration": 12.58,
+      "typical_stops": "one",
+      "sample_count": 517
+    }
+  },
+  "Mumbai->Bangalore": {
+    "AirAsia": {
+      "median_duration": 9.17,
+      "typical_stops": "one",
+      "sample_count": 61
+    },
+    "Air_India": {
+      "median_duration": 16.83,
+      "typical_stops": "one",
+      "sample_count": 420
+    },
+    "GO_FIRST": {
+      "median_duration": 9.17,
+      "typical_stops": "one",
+      "sample_count": 175
+    },
+    "Indigo": {
+      "median_duration": 5.62,
+      "typical_stops": "one",
+      "sample_count": 244
+    },
+    "SpiceJet": {
+      "median_duration": 17.5,
+      "typical_stops": "one",
+      "sample_count": 16
+    },
+    "Vistara": {
+      "median_duration": 11.33,
+      "typical_stops": "one",
+      "sample_count": 614
+    }
+  },
+  "Mumbai->Chennai": {
+    "AirAsia": {
+      "median_duration": 11.17,
+      "typical_stops": "one",
+      "sample_count": 27
+    },
+    "Air_India": {
+      "median_duration": 15.58,
+      "typical_stops": "one",
+      "sample_count": 365
+    },
+    "GO_FIRST": {
+      "median_duration": 2.08,
+      "typical_stops": "zero",
+      "sample_count": 20
+    },
+    "Indigo": {
+      "median_duration": 5.08,
+      "typical_stops": "one",
+      "sample_count": 208
+    },
+    "SpiceJet": {
+      "median_duration": 2.0,
+      "typical_stops": "zero",
+      "sample_count": 20
+    },
+    "Vistara": {
+      "median_duration": 12.54,
+      "typical_stops": "one",
+      "sample_count": 534
+    }
+  },
+  "Mumbai->Delhi": {
+    "AirAsia": {
+      "median_duration": 8.0,
+      "typical_stops": "one",
+      "sample_count": 87
+    },
+    "Air_India": {
+      "median_duration": 11.92,
+      "typical_stops": "one",
+      "sample_count": 534
+    },
+    "GO_FIRST": {
+      "median_duration": 6.83,
+      "typical_stops": "one",
+      "sample_count": 212
+    },
+    "Indigo": {
+      "median_duration": 3.83,
+      "typical_stops": "zero",
+      "sample_count": 191
+    },
+    "SpiceJet": {
+      "median_duration": 2.42,
+      "typical_stops": "zero",
+      "sample_count": 51
+    },
+    "Vistara": {
+      "median_duration": 7.75,
+      "typical_stops": "one",
+      "sample_count": 718
+    }
+  },
+  "Mumbai->Hyderabad": {
+    "AirAsia": {
+      "median_duration": 12.58,
+      "typical_stops": "one",
+      "sample_count": 24
+    },
+    "Air_India": {
+      "median_duration": 16.0,
+      "typical_stops": "one",
+      "sample_count": 397
+    },
+    "GO_FIRST": {
+      "median_duration": 9.79,
+      "typical_stops": "one",
+      "sample_count": 150
+    },
+    "Indigo": {
+      "median_duration": 1.5,
+      "typical_stops": "zero",
+      "sample_count": 96
+    },
+    "Vistara": {
+      "median_duration": 12.42,
+      "typical_stops": "one",
+      "sample_count": 561
+    }
+  },
+  "Mumbai->Kolkata": {
+    "AirAsia": {
+      "median_duration": 11.17,
+      "typical_stops": "one",
+      "sample_count": 58
+    },
+    "Air_India": {
+      "median_duration": 15.0,
+      "typical_stops": "one",
+      "sample_count": 415
+    },
+    "GO_FIRST": {
+      "median_duration": 10.0,
+      "typical_stops": "one",
+      "sample_count": 138
+    },
+    "Indigo": {
+      "median_duration": 6.33,
+      "typical_stops": "one",
+      "sample_count": 199
+    },
+    "SpiceJet": {
+      "median_duration": 15.67,
+      "typical_stops": "one",
+      "sample_count": 116
+    },
+    "Vistara": {
+      "median_duration": 12.08,
+      "typical_stops": "one",
+      "sample_count": 559
+    }
+  }
+}

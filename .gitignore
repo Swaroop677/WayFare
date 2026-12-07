@@ -10,10 +10,18 @@ lerna-debug.log*
 # Node dependencies
 node_modules/
 
+# Python & ML caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+backend/artifacts/fuel_cache.json
+
 # Production output
 dist/
 dist-ssr/
 *.local
+*.pdf
 
 # Environment variables
 .env

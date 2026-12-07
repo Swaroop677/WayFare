@@ -1,0 +1,110 @@
+{
+  "dataset": {
+    "source_file": "train (1).csv",
+    "raw_rows": 40000,
+    "deduplicated_rows": 39750,
+    "duplicates_removed": 250,
+    "mean_price_inr": 20752.44,
+    "median_price_inr": 7352.0,
+    "min_price_inr": 1105.0,
+    "max_price_inr": 114704.0,
+    "collection_window": "2022-02-11 to 2022-03-31 (EaseMyTrip India dataset)"
+  },
+  "evaluation_protocol": {
+    "cv_strategy": "5-fold GroupKFold grouped by `flight` (flight ID excluded from features)",
+    "target_transform": "log(price) during training, exp() back to INR for evaluation",
+    "scikit_learn_version": "1.7.2"
+  },
+  "before_phase0_deployed_linear": {
+    "model": "Linear Regression (src/data/ml_model_weights.json)",
+    "note": "Evaluated directly on full train (1).csv (in-sample, includes flight ID memorization)",
+    "mae": 4083.24,
+    "rmse": 6119.06,
+    "r2": 0.9275,
+    "mae_pct_of_mean": 19.68
+  },
+  "models": {
+    "Naive Baseline (Route+Airline+Class Mean)": {
+      "group_cv": {
+        "mae": 4434.8,
+        "rmse": 7169.39,
+        "r2": 0.9004,
+        "mae_pct_of_mean": 21.37,
+        "cv_seconds": 0.12
+      },
+      "random_split_80_20": {
+        "mae": 4335.42,
+        "rmse": 7208.37,
+        "r2": 0.9019,
+        "mae_pct_of_mean": 20.38
+      },
+      "model_size_mb": 0.0
+    },
+    "HistGradientBoosting": {
+      "group_cv": {
+        "mae": 3013.83,
+        "rmse": 5248.66,
+        "r2": 0.9466,
+        "mae_pct_of_mean": 14.52,
+        "cv_seconds": 15.09
+      },
+      "random_split_80_20": {
+        "mae": 2710.95,
+        "rmse": 4856.08,
+        "r2": 0.9555,
+        "mae_pct_of_mean": 12.74
+      },
+      "model_size_mb": 0.41
+    },
+    "RandomForest (Compact)": {
+      "group_cv": {
+        "mae": 2999.17,
+        "rmse": 5368.57,
+        "r2": 0.9441,
+        "mae_pct_of_mean": 14.45,
+        "cv_seconds": 6.23
+      },
+      "random_split_80_20": {
+        "mae": 2348.9,
+        "rmse": 4354.25,
+        "r2": 0.9642,
+        "mae_pct_of_mean": 11.04
+      },
+      "model_size_mb": 10.15
+    },
+    "XGBoost": {
+      "group_cv": {
+        "mae": 3034.72,
+        "rmse": 5364.83,
+        "r2": 0.9442,
+        "mae_pct_of_mean": 14.62,
+        "cv_seconds": 4.9
+      },
+      "random_split_80_20": {
+        "mae": 2291.28,
+        "rmse": 4178.12,
+        "r2": 0.967,
+        "mae_pct_of_mean": 10.77
+      },
+      "model_size_mb": 1.38
+    }
+  },
+  "selected_model": {
+    "name": "HistGradientBoosting",
+    "artifact_path": "backend/artifacts/flight_price_model.joblib",
+    "size_mb": 0.41,
+    "group_cv": {
+      "mae": 3013.83,
+      "rmse": 5248.66,
+      "r2": 0.9466,
+      "mae_pct_of_mean": 14.52,
+      "cv_seconds": 15.09
+    },
+    "random_split_80_20": {
+      "mae": 2710.95,
+      "rmse": 4856.08,
+      "r2": 0.9555,
+      "mae_pct_of_mean": 12.74
+    }
+  }
+}
