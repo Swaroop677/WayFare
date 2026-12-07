@@ -1,0 +1,1 @@
+"""WayFare FastAPI backend package."""
