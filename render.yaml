@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: wayfare-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.14
+      - key: EIA_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://wayfare.vercel.app,http://localhost:5173

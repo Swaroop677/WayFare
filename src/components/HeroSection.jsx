@@ -88,11 +88,11 @@ export default function HeroSection({ onExploreClick }) {
           </div>
 
           <div className="space-y-1">
-            <p className="text-[11px] uppercase tracking-wider text-[var(--text-tertiary)] font-medium">Ensemble Accuracy</p>
+            <p className="text-[11px] uppercase tracking-wider text-[var(--text-tertiary)] font-medium">GroupKFold Accuracy</p>
             <p className="font-editorial text-2xl sm:text-3xl font-normal text-[var(--text-primary)]">
-              97.03%
+              94.66%
             </p>
-            <p className="text-xs text-[var(--text-secondary)]">Variance explained (R²)</p>
+            <p className="text-xs text-[var(--text-secondary)]">Leakage-free R² (MAE ₹3,014)</p>
           </div>
 
           <div className="space-y-1">

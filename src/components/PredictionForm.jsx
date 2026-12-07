@@ -1,15 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import { ArrowRightLeft, SlidersHorizontal, Loader2, AlertCircle } from 'lucide-react';
+import { ArrowRightLeft, SlidersHorizontal, Loader2, AlertCircle, Fuel, AlertTriangle } from 'lucide-react';
 import analyticsData from '../data/flight_analytics_data.json';
 
-export default function PredictionForm({ onPredict, isLoading }) {
+export default function PredictionForm({
+  onPredict,
+  isLoading,
+  isColdStart,
+  apiError,
+  fuelInfo,
+}) {
   const options = analyticsData.categorical_options;
 
-  // Form State initialized with valid dataset values
   const [source, setSource] = useState('Mumbai');
   const [destination, setDestination] = useState('Delhi');
   const [airline, setAirline] = useState('Vistara');
-  const [flight, setFlight] = useState('UK-930');
   const [flightClass, setFlightClass] = useState('Economy');
   const [stops, setStops] = useState('zero');
   const [departure, setDeparture] = useState('Morning');
@@ -21,24 +25,13 @@ export default function PredictionForm({ onPredict, isLoading }) {
   const [errorMessage, setErrorMessage] = useState('');
 
   const currentRoute = `${source} -> ${destination}`;
-
-  // Smart Filtering based on selected Route
   const availableAirlines = options.route_airlines[currentRoute] || options.airlines;
-  const availableFlights = options.route_flights[currentRoute] || options.flights;
 
-  // Sync airline selection if available list changes
   useEffect(() => {
     if (availableAirlines.length > 0 && !availableAirlines.includes(airline)) {
       setAirline(availableAirlines[0]);
     }
   }, [currentRoute]);
-
-  // Sync flight selection if available list changes
-  useEffect(() => {
-    if (availableFlights.length > 0 && !availableFlights.includes(flight)) {
-      setFlight(availableFlights[0]);
-    }
-  }, [currentRoute, airline]);
 
   const handleSwapRoute = () => {
     setErrorMessage('');
@@ -55,7 +48,7 @@ export default function PredictionForm({ onPredict, isLoading }) {
     }
     setErrorMessage('');
 
-    const payload = {
+    onPredict({
       airline,
       source,
       destination,
@@ -63,47 +56,66 @@ export default function PredictionForm({ onPredict, isLoading }) {
       stops,
       arrival,
       class: flightClass,
-      flight,
       duration: parseFloat(duration),
       days_left: parseInt(daysLeft, 10),
-    };
-
-    onPredict(payload);
+    });
   };
 
   return (
     <section id="predict-section" className="py-20 bg-[var(--bg-canvas)]">
       <div className="max-w-4xl mx-auto px-6">
-        {/* Editorial Section Header */}
-        <div className="text-center max-w-xl mx-auto mb-12">
+        <div className="text-center max-w-xl mx-auto mb-10">
           <p className="text-[11px] font-medium uppercase tracking-widest text-[var(--accent)] mb-2">
-            Interactive Inference
+            Interactive Inference & Carrier Ranking
           </p>
           <h2 className="font-editorial text-3xl sm:text-4xl font-normal text-[var(--text-primary)] tracking-tight">
             Configure Itinerary
           </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-2.5">
-            Select route, travel class, carrier, and booking horizon. The model estimates fare based on historical tariff distributions.
+            Predict your fare and compare every carrier operating on the route.
           </p>
         </div>
 
-        {/* Prediction Form Container */}
+        {/* Live Fuel Price Status Bar */}
+        {fuelInfo && (
+          <div className="mb-6 px-4 py-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+            <div className="flex items-center gap-2">
+              <Fuel className="w-4 h-4 text-[var(--accent)] shrink-0" />
+              <span>
+                Jet fuel reference:{' '}
+                <strong className="text-[var(--text-primary)]">
+                  ${fuelInfo.current} {fuelInfo.unit}
+                </strong>{' '}
+                (as of {fuelInfo.as_of}) · {fuelInfo.source}
+              </span>
+            </div>
+            {fuelInfo.stale ? (
+              <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-400 font-medium">
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                <span>Cached / offline fallback</span>
+              </span>
+            ) : (
+              <span className="font-mono text-[11px] text-[var(--text-tertiary)]">
+                Factor ×{fuelInfo.factor.toFixed(4)}
+              </span>
+            )}
+          </div>
+        )}
+
         <form
           onSubmit={handleSubmit}
           className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-2xl p-6 sm:p-10 shadow-soft space-y-8"
         >
-          {/* Error Message */}
-          {errorMessage && (
+          {(errorMessage || apiError) && (
             <div className="flex items-center gap-2 p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs sm:text-sm">
               <AlertCircle className="w-4 h-4 shrink-0" />
-              <span>{errorMessage}</span>
+              <span>{errorMessage || apiError}</span>
             </div>
           )}
 
-          {/* 1. ROUTE CORRIDOR (FROM / TO) */}
+          {/* 1. ROUTE CORRIDOR */}
           <div className="bg-[var(--bg-subtle)] p-5 sm:p-6 rounded-xl border border-[var(--border-hairline)]">
             <div className="grid grid-cols-1 md:grid-cols-11 gap-4 items-center">
-              {/* Origin Dropdown */}
               <div className="md:col-span-5">
                 <label className="block text-[11px] font-medium uppercase tracking-wider text-[var(--text-tertiary)] mb-1.5">
                   Origin (Departure)
@@ -124,7 +136,6 @@ export default function PredictionForm({ onPredict, isLoading }) {
                 </select>
               </div>
 
-              {/* Swap Button */}
               <div className="md:col-span-1 flex justify-center">
                 <button
                   type="button"
@@ -137,7 +148,6 @@ export default function PredictionForm({ onPredict, isLoading }) {
                 </button>
               </div>
 
-              {/* Destination Dropdown */}
               <div className="md:col-span-5">
                 <label className="block text-[11px] font-medium uppercase tracking-wider text-[var(--text-tertiary)] mb-1.5">
                   Destination (Arrival)
@@ -160,9 +170,8 @@ export default function PredictionForm({ onPredict, isLoading }) {
             </div>
           </div>
 
-          {/* 2. CABIN CLASS & CONNECTION STOPS */}
+          {/* 2. CABIN CLASS & STOPS */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {/* Cabin Class */}
             <div>
               <label className="block text-[11px] font-medium uppercase tracking-wider text-[var(--text-tertiary)] mb-2">
                 Cabin Class
@@ -185,7 +194,6 @@ export default function PredictionForm({ onPredict, isLoading }) {
               </div>
             </div>
 
-            {/* Flight Stops */}
             <div>
               <label className="block text-[11px] font-medium uppercase tracking-wider text-[var(--text-tertiary)] mb-2">
                 Connections
@@ -213,11 +221,11 @@ export default function PredictionForm({ onPredict, isLoading }) {
             </div>
           </div>
 
-          {/* 3. AIRLINE CARRIER & DEPARTURE TIMING */}
+          {/* 3. AIRLINE & DEPARTURE */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
               <label className="block text-[11px] font-medium uppercase tracking-wider text-[var(--text-tertiary)] mb-1.5">
-                Airline Carrier
+                Primary Airline (for Single Estimate)
               </label>
               <select
                 value={airline}
@@ -250,7 +258,7 @@ export default function PredictionForm({ onPredict, isLoading }) {
             </div>
           </div>
 
-          {/* 4. DAYS LEFT TO DEPARTURE SLIDER */}
+          {/* 4. DAYS LEFT SLIDER */}
           <div className="bg-[var(--bg-subtle)] p-6 rounded-xl border border-[var(--border-hairline)]">
             <div className="flex justify-between items-baseline mb-2">
               <div>
@@ -266,7 +274,10 @@ export default function PredictionForm({ onPredict, isLoading }) {
                 </p>
               </div>
               <span className="font-editorial text-2xl font-normal text-[var(--text-primary)]">
-                {daysLeft} <span className="text-sm font-sans-ui text-[var(--text-tertiary)]">{daysLeft === 1 ? 'day' : 'days'}</span>
+                {daysLeft}{' '}
+                <span className="text-sm font-sans-ui text-[var(--text-tertiary)]">
+                  {daysLeft === 1 ? 'day' : 'days'}
+                </span>
               </span>
             </div>
 
@@ -285,7 +296,7 @@ export default function PredictionForm({ onPredict, isLoading }) {
             </div>
           </div>
 
-          {/* 5. COLLAPSIBLE FLIGHT NUANCES (Progressive Disclosure) */}
+          {/* 5. COLLAPSIBLE DURATION & ARRIVAL */}
           <div className="pt-2">
             <button
               type="button"
@@ -293,28 +304,11 @@ export default function PredictionForm({ onPredict, isLoading }) {
               className="inline-flex items-center gap-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--accent)]" />
-              <span>{showAdvanced ? 'Hide flight nuances' : 'Adjust flight code, duration & arrival timing'}</span>
+              <span>{showAdvanced ? 'Hide duration & arrival options' : 'Adjust flight duration & arrival window'}</span>
             </button>
 
             {showAdvanced && (
-              <div className="mt-4 p-5 bg-[var(--bg-subtle)] rounded-xl border border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-3 gap-5 animate-in fade-in duration-200">
-                <div>
-                  <label className="block text-[11px] font-medium uppercase tracking-wider text-[var(--text-tertiary)] mb-1.5">
-                    Flight Code
-                  </label>
-                  <select
-                    value={flight}
-                    onChange={(e) => setFlight(e.target.value)}
-                    className="w-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-lg px-3 py-2 text-xs font-medium text-[var(--text-primary)] cursor-pointer"
-                  >
-                    {availableFlights.slice(0, 40).map((fl) => (
-                      <option key={fl} value={fl}>
-                        {fl}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
+              <div className="mt-4 p-5 bg-[var(--bg-subtle)] rounded-xl border border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
                   <label className="block text-[11px] font-medium uppercase tracking-wider text-[var(--text-tertiary)] mb-1.5">
                     Arrival Window
@@ -335,7 +329,7 @@ export default function PredictionForm({ onPredict, isLoading }) {
                 <div>
                   <div className="flex justify-between items-center mb-1.5">
                     <label className="text-[11px] font-medium uppercase tracking-wider text-[var(--text-tertiary)]">
-                      Duration
+                      Duration (for Single Estimate)
                     </label>
                     <span className="text-xs font-medium text-[var(--text-primary)]">{duration} hrs</span>
                   </div>
@@ -353,8 +347,15 @@ export default function PredictionForm({ onPredict, isLoading }) {
             )}
           </div>
 
-          {/* 6. SUBMIT BUTTON */}
-          <div className="pt-4 border-t border-[var(--border-hairline)] flex justify-end">
+          {/* 6. SUBMIT */}
+          <div className="pt-4 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="text-xs text-[var(--text-secondary)]">
+              {isLoading && isColdStart && (
+                <span className="text-[var(--accent)] font-medium">
+                  Waking up the prediction server, this can take up to a minute...
+                </span>
+              )}
+            </div>
             <button
               type="submit"
               disabled={isLoading}
@@ -363,10 +364,10 @@ export default function PredictionForm({ onPredict, isLoading }) {
               {isLoading ? (
                 <>
                   <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Computing estimate...</span>
+                  <span>{isColdStart ? 'Waking server...' : 'Predicting & comparing...'}</span>
                 </>
               ) : (
-                <span>Predict Flight Price</span>
+                <span>Predict & Compare Airlines</span>
               )}
             </button>
           </div>

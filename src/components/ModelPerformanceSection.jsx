@@ -18,7 +18,7 @@ export default function ModelPerformanceSection() {
             The Science Behind The Estimates
           </h2>
           <p className="text-sm sm:text-base text-[var(--text-secondary)] mt-2.5">
-            Twelve regression architectures were trained and cross-validated on 40,000 flight records. The deployed Stacking Ensemble unites gradient boosting and random decision forests with a regularized meta-regressor.
+            Evaluated with 5-fold GroupKFold (grouped by flight ID, which is excluded from features to prevent memorization) on 39,750 deduplicated flight records. HistGradientBoosting was selected for its balance of accuracy and compact 0.41 MB deployment footprint.
           </p>
         </div>
 
@@ -26,20 +26,20 @@ export default function ModelPerformanceSection() {
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
           <div className="bg-[var(--bg-surface)] p-6 rounded-2xl border border-[var(--border-hairline)] shadow-soft">
             <p className="text-[11px] uppercase tracking-wider text-[var(--text-tertiary)] font-medium">Variance Explained</p>
-            <p className="font-editorial text-3xl sm:text-4xl font-normal text-[var(--text-primary)] mt-1">97.03%</p>
-            <p className="text-xs text-[var(--text-secondary)] mt-1">Stacking Ensemble R² Score</p>
+            <p className="font-editorial text-3xl sm:text-4xl font-normal text-[var(--text-primary)] mt-1">94.66%</p>
+            <p className="text-xs text-[var(--text-secondary)] mt-1">HistGradientBoosting GroupKFold R²</p>
           </div>
 
           <div className="bg-[var(--bg-surface)] p-6 rounded-2xl border border-[var(--border-hairline)] shadow-soft">
             <p className="text-[11px] uppercase tracking-wider text-[var(--text-tertiary)] font-medium">Mean Absolute Error</p>
-            <p className="font-editorial text-3xl sm:text-4xl font-normal text-[var(--text-primary)] mt-1">±₹2,183</p>
-            <p className="text-xs text-[var(--text-secondary)] mt-1">Validation MAE margin</p>
+            <p className="font-editorial text-3xl sm:text-4xl font-normal text-[var(--text-primary)] mt-1">±₹3,014</p>
+            <p className="text-xs text-[var(--text-secondary)] mt-1">14.52% of mean fare (vs ₹4,435 baseline)</p>
           </div>
 
           <div className="bg-[var(--bg-surface)] p-6 rounded-2xl border border-[var(--border-hairline)] shadow-soft">
-            <p className="text-[11px] uppercase tracking-wider text-[var(--text-tertiary)] font-medium">Validation Samples</p>
-            <p className="font-editorial text-3xl sm:text-4xl font-normal text-[var(--text-primary)] mt-1">40,000</p>
-            <p className="text-xs text-[var(--text-secondary)] mt-1">Indian metro corridor records</p>
+            <p className="text-[11px] uppercase tracking-wider text-[var(--text-tertiary)] font-medium">Deduplicated Samples</p>
+            <p className="font-editorial text-3xl sm:text-4xl font-normal text-[var(--text-primary)] mt-1">39,750</p>
+            <p className="text-xs text-[var(--text-secondary)] mt-1">Historical snapshot (Feb–Mar 2022)</p>
           </div>
         </div>
 

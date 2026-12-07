@@ -1,24 +1,86 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import Navigation from './components/Navigation';
 import HeroSection from './components/HeroSection';
 import PredictionForm from './components/PredictionForm';
 import PredictionResultCard from './components/PredictionResultCard';
+import AirlineComparisonSection from './components/AirlineComparisonSection';
 import AnalyticsSection from './components/AnalyticsSection';
 import ModelPerformanceSection from './components/ModelPerformanceSection';
 import Footer from './components/Footer';
-import { predictFlightPrice } from './services/predictionService';
+import {
+  predictFlightPrice,
+  compareAirlines,
+  fetchFuelPrice,
+} from './services/predictionService';
 
 export default function App() {
   const [isLoading, setIsLoading] = useState(false);
+  const [isColdStart, setIsColdStart] = useState(false);
+  const [apiError, setApiError] = useState('');
   const [predictionResult, setPredictionResult] = useState(null);
+  const [lastFormData, setLastFormData] = useState(null);
+
+  const [fuelInfo, setFuelInfo] = useState(null);
+  const [comparison, setComparison] = useState(null);
+  const [compareLoading, setCompareLoading] = useState(false);
+  const [compareError, setCompareError] = useState('');
+  const [compareMode, setCompareMode] = useState('best_value');
+  const [compareWeights, setCompareWeights] = useState({
+    price: 0.5,
+    duration: 0.25,
+    stops: 0.15,
+    departure: 0.1,
+  });
+
+  useEffect(() => {
+    fetchFuelPrice()
+      .then((data) => setFuelInfo(data))
+      .catch(() => {
+        setFuelInfo({
+          factor: 1.0,
+          baseline: 3.2358,
+          current: 3.2358,
+          unit: 'USD/gallon',
+          as_of: '2022-03-31',
+          source: 'Fuel API unreachable (using baseline fallback)',
+          stale: true,
+        });
+      });
+  }, []);
+
+  const runComparison = async (formData, mode, weights) => {
+    setCompareLoading(true);
+    setCompareError('');
+    try {
+      const compRes = await compareAirlines(formData, mode, weights);
+      setComparison(compRes);
+    } catch (err) {
+      setCompareError(err.message || 'Could not reach comparison endpoint.');
+    } finally {
+      setCompareLoading(false);
+    }
+  };
 
   const handlePredict = async (formData) => {
     setIsLoading(true);
+    setIsColdStart(false);
+    setApiError('');
+    setLastFormData(formData);
+
+    const coldTimer = setTimeout(() => {
+      setIsColdStart(true);
+    }, 2500);
+
     try {
-      // Gentle pause to give calm feedback
-      await new Promise((resolve) => setTimeout(resolve, 500));
-      const result = await predictFlightPrice(formData);
-      setPredictionResult(result);
+      const [predRes, compRes] = await Promise.all([
+        predictFlightPrice(formData),
+        compareAirlines(formData, compareMode, compareWeights),
+      ]);
+      setPredictionResult(predRes);
+      setComparison(compRes);
+      if (predRes.fuelAdjustment) {
+        setFuelInfo(predRes.fuelAdjustment);
+      }
       setTimeout(() => {
         const resultElem = document.getElementById('prediction-result');
         if (resultElem) {
@@ -26,10 +88,29 @@ export default function App() {
         }
       }, 100);
     } catch (err) {
-      console.error('Prediction calculation failed:', err);
-      alert('Could not compute airfare prediction. Please review inputs and try again.');
+      setApiError(
+        err.name === 'AbortError'
+          ? 'Prediction server timed out. Please try again in a moment.'
+          : err.message || 'Could not reach prediction server.'
+      );
     } finally {
+      clearTimeout(coldTimer);
       setIsLoading(false);
+      setIsColdStart(false);
+    }
+  };
+
+  const handleModeChange = (nextMode) => {
+    setCompareMode(nextMode);
+    if (lastFormData) {
+      runComparison(lastFormData, nextMode, compareWeights);
+    }
+  };
+
+  const handleWeightsChange = (nextWeights) => {
+    setCompareWeights(nextWeights);
+    if (lastFormData && compareMode === 'best_value') {
+      runComparison(lastFormData, compareMode, nextWeights);
     }
   };
 
@@ -42,37 +123,45 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-300">
-      {/* 1. Header Navigation */}
       <Navigation />
-
-      {/* 2. Hero Section */}
       <HeroSection onExploreClick={handleScrollToPredictor} />
 
-      {/* 3. Prediction Form & Inline Result */}
       <div className="relative">
-        <PredictionForm onPredict={handlePredict} isLoading={isLoading} />
+        <PredictionForm
+          onPredict={handlePredict}
+          isLoading={isLoading}
+          isColdStart={isColdStart}
+          apiError={apiError}
+          fuelInfo={fuelInfo}
+        />
 
-        {/* 4. Large Editorial Result Card */}
         {predictionResult && (
-          <div className="max-w-4xl mx-auto px-6 pb-20">
+          <div className="max-w-4xl mx-auto px-6 pb-8">
             <PredictionResultCard
               result={predictionResult}
               onReset={() => {
                 setPredictionResult(null);
+                setComparison(null);
                 handleScrollToPredictor();
               }}
             />
           </div>
         )}
+
+        <AirlineComparisonSection
+          comparison={comparison}
+          mode={compareMode}
+          weights={compareWeights}
+          onModeChange={handleModeChange}
+          onWeightsChange={handleWeightsChange}
+          isLoading={compareLoading}
+          isColdStart={isColdStart}
+          error={compareError}
+        />
       </div>
 
-      {/* 5. Dataset Intelligence & Market Analytics */}
       <AnalyticsSection lastPrediction={predictionResult} />
-
-      {/* 6. Machine Learning Model Leaderboard */}
       <ModelPerformanceSection />
-
-      {/* 7. Footer */}
       <Footer />
     </div>
   );
