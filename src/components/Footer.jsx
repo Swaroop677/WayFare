@@ -1,14 +1,25 @@
 import React from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowUp } from 'lucide-react';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const scrollTo = (id) => {
+    if (location.pathname !== '/') {
+      navigate('/');
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+      return;
+    }
     const el = document.getElementById(id);
     if (el) el.scrollIntoView({ behavior: 'smooth' });
   };
@@ -27,27 +38,37 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Right: Working in-page links & back-to-top */}
+          {/* Right: Working links & back-to-top */}
           <div className="flex flex-wrap items-center gap-6 sm:gap-8 text-xs sm:text-sm">
             <button
+              type="button"
               onClick={() => scrollTo('predict-section')}
               className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               Predictor
             </button>
             <button
+              type="button"
               onClick={() => scrollTo('insights-section')}
               className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               Market Insights
             </button>
             <button
+              type="button"
               onClick={() => scrollTo('methodology-section')}
               className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               Methodology
             </button>
+            <Link
+              to="/about"
+              className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+            >
+              About
+            </Link>
             <button
+              type="button"
               onClick={scrollToTop}
               className="inline-flex items-center gap-1.5 text-[var(--accent)] hover:underline transition-all cursor-pointer font-medium"
             >
@@ -60,7 +81,7 @@ export default function Footer() {
         {/* Bottom Line */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[var(--text-tertiary)]">
           <p>© {currentYear} Wayfare. Predictions are estimates, not guaranteed fares.</p>
-          <p className="font-mono text-[11px]">Trained on 40,000 Indian metro flight observations</p>
+          <p className="font-mono text-[11px]">Trained on 39,750 deduplicated Indian metro flight observations</p>
         </div>
       </div>
     </footer>

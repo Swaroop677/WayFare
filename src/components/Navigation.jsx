@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Sun, Moon, Menu, X, ArrowUpRight } from 'lucide-react';
 
 export default function Navigation() {
   const [isDark, setIsDark] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
-    // Check initial theme
     const hasDarkClass = document.documentElement.classList.contains('dark');
     setIsDark(hasDarkClass);
 
@@ -32,11 +34,21 @@ export default function Navigation() {
 
   const scrollTo = (id) => {
     setMobileMenuOpen(false);
+    if (location.pathname !== '/') {
+      navigate('/');
+      setTimeout(() => {
+        const element = document.getElementById(id);
+        if (element) element.scrollIntoView({ behavior: 'smooth' });
+      }, 120);
+      return;
+    }
     const element = document.getElementById(id);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
     }
   };
+
+  const isAbout = location.pathname === '/about';
 
   return (
     <header
@@ -48,8 +60,9 @@ export default function Navigation() {
     >
       <div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
         {/* Editorial Wordmark */}
-        <a
-          href="#"
+        <Link
+          to="/"
+          onClick={() => setMobileMenuOpen(false)}
           className="flex items-baseline gap-2.5 group cursor-pointer"
         >
           <span className="font-editorial text-2xl tracking-tight font-medium text-[var(--text-primary)]">
@@ -58,28 +71,41 @@ export default function Navigation() {
           <span className="hidden sm:inline-block text-[11px] font-sans-ui uppercase tracking-widest text-[var(--text-tertiary)] group-hover:text-[var(--accent)] transition-colors">
             Intelligence
           </span>
-        </a>
+        </Link>
 
         {/* Desktop Links */}
-        <nav className="hidden md:flex items-center gap-8 text-[14px] text-[var(--text-secondary)]">
+        <nav className="hidden md:flex items-center gap-8 text-[14px] text-[var(--text-secondary)]" aria-label="Main navigation">
           <button
+            type="button"
             onClick={() => scrollTo('predict-section')}
             className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
           >
             Predictor
           </button>
           <button
+            type="button"
             onClick={() => scrollTo('insights-section')}
             className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
           >
             Market Insights
           </button>
           <button
+            type="button"
             onClick={() => scrollTo('methodology-section')}
             className="hover:text-[var(--text-primary)] transition-colors cursor-pointer"
           >
             Methodology
           </button>
+          <Link
+            to="/about"
+            className={`transition-colors ${
+              isAbout
+                ? 'text-[var(--text-primary)] font-medium'
+                : 'hover:text-[var(--text-primary)]'
+            }`}
+          >
+            About
+          </Link>
         </nav>
 
         {/* Actions (Theme Toggle & CTA) */}
@@ -94,6 +120,7 @@ export default function Navigation() {
           </button>
 
           <button
+            type="button"
             onClick={() => scrollTo('predict-section')}
             className="hidden sm:inline-flex btn-editorial-primary text-xs py-2 px-4.5 cursor-pointer"
           >
@@ -103,6 +130,7 @@ export default function Navigation() {
 
           {/* Mobile menu trigger */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden w-9 h-9 rounded-full flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-hairline)] cursor-pointer"
             aria-label="Toggle navigation"
@@ -114,27 +142,38 @@ export default function Navigation() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[var(--bg-surface)] border-b border-[var(--border-hairline)] px-6 py-6 space-y-4 shadow-lg animate-in slide-in-from-top-2 duration-200">
+        <div className="md:hidden bg-[var(--bg-surface)] border-b border-[var(--border-hairline)] px-6 py-6 space-y-4 shadow-lg">
           <button
+            type="button"
             onClick={() => scrollTo('predict-section')}
             className="block w-full text-left py-2 text-[15px] text-[var(--text-primary)] font-medium"
           >
             Predictor
           </button>
           <button
+            type="button"
             onClick={() => scrollTo('insights-section')}
             className="block w-full text-left py-2 text-[15px] text-[var(--text-primary)] font-medium"
           >
             Market Insights
           </button>
           <button
+            type="button"
             onClick={() => scrollTo('methodology-section')}
             className="block w-full text-left py-2 text-[15px] text-[var(--text-primary)] font-medium"
           >
             Methodology
           </button>
+          <Link
+            to="/about"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block w-full text-left py-2 text-[15px] text-[var(--text-primary)] font-medium"
+          >
+            About
+          </Link>
           <div className="pt-2">
             <button
+              type="button"
               onClick={() => scrollTo('predict-section')}
               className="w-full btn-editorial-primary text-sm py-2.5"
             >

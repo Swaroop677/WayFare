@@ -1,0 +1,35 @@
+{
+  "dataset": "train (1).csv (EaseMyTrip India, Feb 11 - Mar 31, 2022)",
+  "economy_by_lead_time": [
+    {
+      "bucket": "1-3 days",
+      "avg_price": 13351,
+      "median_price": 12806,
+      "count": 764
+    },
+    {
+      "bucket": "4-7 days",
+      "avg_price": 10477,
+      "median_price": 10586,
+      "count": 1723
+    },
+    {
+      "bucket": "8-14 days",
+      "avg_price": 10087,
+      "median_price": 10008,
+      "count": 3322
+    },
+    {
+      "bucket": "15-28 days",
+      "avg_price": 5535,
+      "median_price": 5177,
+      "count": 7483
+    },
+    {
+      "bucket": "29-49 days",
+      "avg_price": 4925,
+      "median_price": 4672,
+      "count": 11235
+    }
+  ]
+}

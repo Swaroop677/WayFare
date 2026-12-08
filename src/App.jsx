@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import Navigation from './components/Navigation';
 import HeroSection from './components/HeroSection';
 import PredictionForm from './components/PredictionForm';
@@ -7,13 +8,14 @@ import AirlineComparisonSection from './components/AirlineComparisonSection';
 import AnalyticsSection from './components/AnalyticsSection';
 import ModelPerformanceSection from './components/ModelPerformanceSection';
 import Footer from './components/Footer';
+import AboutPage from './pages/AboutPage';
 import {
   predictFlightPrice,
   compareAirlines,
   fetchFuelPrice,
 } from './services/predictionService';
 
-export default function App() {
+function HomePage() {
   const [isLoading, setIsLoading] = useState(false);
   const [isColdStart, setIsColdStart] = useState(false);
   const [apiError, setApiError] = useState('');
@@ -122,8 +124,7 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-300">
-      <Navigation />
+    <>
       <HeroSection onExploreClick={handleScrollToPredictor} />
 
       <div className="relative">
@@ -162,6 +163,18 @@ export default function App() {
 
       <AnalyticsSection lastPrediction={predictionResult} />
       <ModelPerformanceSection />
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors duration-300">
+      <Navigation />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/about" element={<AboutPage />} />
+      </Routes>
       <Footer />
     </div>
   );
